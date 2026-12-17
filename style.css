@@ -1,0 +1,88 @@
+/* Filippo Bianchini – personal website
+   Colours and fonts are the variables below. No external fonts or scripts. */
+:root {
+  --accent: #2a3d66;        /* navy: links, badges, headings rule */
+  --accent-soft: #e8ecf4;
+  --text: #1f2328;
+  --muted: #5b6470;
+  --border: #dfe3e8;
+  --bg: #ffffff;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --width: 860px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --accent: #9db4e8; --accent-soft: #1e2636; --text: #e6e8eb; --muted: #a3abb5; --border: #2f3540; --bg: #14171c; }
+}
+* { box-sizing: border-box; }
+html { font-size: 17px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); line-height: 1.6; }
+.container { max-width: var(--width); margin: 0 auto; padding: 0 1.25rem; }
+a { color: var(--accent); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--accent); color: #fff; padding: .4rem .8rem; }
+.skip-link:focus { left: .5rem; z-index: 10; }
+
+/* header */
+.site-header { border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: .8rem; }
+.brand { font-family: var(--serif); font-size: 1.3rem; color: var(--text); }
+.site-nav { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; font-size: .92rem; }
+.site-nav a { color: var(--muted); }
+.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+
+/* text */
+main.container { padding-top: 2rem; padding-bottom: 3rem; }
+h1, h2, h3 { font-family: var(--serif); font-weight: normal; line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0 0 .6rem; }
+h2 { font-size: 1.35rem; margin: 2.4rem 0 1rem; padding-bottom: .3rem; border-bottom: 2px solid var(--accent-soft); }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+h4 { font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 1rem 0 .4rem; }
+.lead { color: var(--muted); }
+.small, .meta { font-size: .88rem; color: var(--muted); }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .45rem; }
+
+/* home */
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro .profile { order: 2; width: 220px; height: auto; border-radius: 4px; flex-shrink: 0; }
+.role { color: var(--muted); margin-top: 0; }
+.news { list-style: none; padding: 0; }
+.news li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+.news .date { color: var(--muted); font-size: .9rem; padding-top: .1rem; }
+
+/* publications */
+.pubs { list-style: none; padding: 0; margin: 0; }
+.pubs li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; margin-bottom: 1.2rem; scroll-margin-top: 1rem; }
+.pubs li:target { background: var(--accent-soft); border-radius: 4px; }
+.badge { align-self: start; text-align: center; font-size: .75rem; font-weight: 600; color: #fff; background: var(--accent); border-radius: 3px; padding: .2rem .3rem; }
+@media (prefers-color-scheme: dark) { .badge { color: #14171c; } }
+.pub span { display: block; }
+.pub-title { font-weight: 600; }
+.pub-authors, .pub-venue { font-size: .93rem; }
+.pub-venue { color: var(--muted); }
+.note { display: inline !important; font-style: italic; }
+.pub-links { margin-top: .25rem; }
+.btn { display: inline-block; font-size: .78rem; border: 1px solid var(--accent); border-radius: 3px; padding: .05rem .45rem; margin-right: .3rem; }
+.btn:hover { background: var(--accent); color: var(--bg); text-decoration: none; }
+
+/* research, software, teaching */
+.lines dt { font-weight: 600; margin-top: .9rem; }
+.lines dd { margin-left: 0; }
+.project, .item { padding-bottom: .4rem; }
+.project h3, .item h3 { margin-bottom: .2rem; }
+.entries { list-style: none; padding: 0; }
+.entries li { margin-bottom: 1rem; }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--border); padding: 1.2rem 0 2rem; }
+.profiles { font-size: .9rem; margin: 0 0 .4rem; }
+
+@media (max-width: 640px) {
+  html { font-size: 16px; }
+  .intro { flex-direction: column; }
+  .intro .profile { order: 0; width: 160px; }
+  .pubs li { grid-template-columns: 1fr; gap: .3rem; }
+  .badge { justify-self: start; }
+  .news li { grid-template-columns: 1fr; gap: 0; }
+}
