@@ -1,6 +1,6 @@
 # Filippo Bianchini: personal website
 
-Static site (HTML + CSS, no build step) published with GitHub Pages at <https://filo-white.github.io>.
+Static site (HTML + CSS, no build step, no external scripts) published with GitHub Pages at <https://filo-white.github.io>.
 
 Content follows the Researcher Master Database of the "Profilo_personale_ricercatore" project: update the database first, then the site.
 
@@ -16,7 +16,9 @@ Content follows the Researcher Master Database of the "Profilo_personale_ricerca
 | `talks-service.html` | Talks, program committees, journal reviewing |
 | `cv.html` | Positions, education, languages |
 | `404.html` | Page shown for missing URLs |
-| `style.css` | All styles (colours and fonts are the variables at the top) |
+| `style.css` | All styles (colours are the variables at the top) |
+| `roboto-*.woff2` | Roboto font files (SIL Open Font License) |
+| `CLAUDE.md` | Conventions for editing the site with Claude Code |
 | `profile.jpg`, `favicon.png`, `apple-touch-icon.png` | Profile photo and icons |
 | `sitemap.xml`, `robots.txt` | For search engines |
 
