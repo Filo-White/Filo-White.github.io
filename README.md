@@ -22,7 +22,7 @@ Content follows the Researcher Master Database of the "Profilo_personale_ricerca
 | `profile.jpg`, `favicon.png`, `apple-touch-icon.png` | Profile photo and icons |
 | `sitemap.xml`, `robots.txt` | For search engines |
 
-All files are in the main folder, with no subfolders, so the whole site can be uploaded from the GitHub website with "Add file → Upload files".
+All files are in the main folder with no subfolders so the whole site can be uploaded from the GitHub website with "Add file → Upload files".
 
 The header (menu) and footer (profile links) are repeated in each HTML file: when you change one, change it in all of them.
 
