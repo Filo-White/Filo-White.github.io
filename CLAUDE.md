@@ -5,13 +5,14 @@ Personal academic website of Filippo Bianchini, published with GitHub Pages from
 ## Rules
 
 - All files stay in the repository root (no subfolders), so the site can also be updated with "Add file → Upload files" on GitHub.
-- No external scripts, fonts, trackers or CDNs. The only script is `site.js` (email box and copy buttons). Fonts (Roboto) are the `.woff2` files in the root; icons are inline SVG paths copied from Font Awesome Free and Academicons.
+- No external scripts, fonts, trackers or CDNs. The only script file is `site.js` (email box, copy buttons, menu, light/dark switch); each page also has one short inline script in `<head>` that applies the saved theme before the page is drawn (keep it in every page, 404 included). Fonts (Roboto) are the `.woff2` files in the root; icons are inline SVG paths copied from Font Awesome Free and Academicons.
 - Header (menu) and footer (profile icons) are repeated in every HTML page: change them in all pages, together.
 - After editing `style.css` or `site.js`, raise the version in `style.css?v=…` and `site.js?v=…` in every page (and `style.css?v=…` in `404.html`).
 - A new page also goes in the menu of every page and in `sitemap.xml`.
 - Text is in English. No promotional or celebratory wording.
 - Colour: official Sapienza red `#802433`. The name is written in one weight (no bold first name).
 - Style: sober and aligned; avoid decorative vertical colour bars, caption-like blocks and identical cards.
+- Light and dark themes: colours are CSS variables at the top of `style.css`; the dark theme ("Bordeaux scuro", background `#1b1416`, links `#eba3ad`) is the `:root[data-theme="dark"]` block and its `prefers-color-scheme` copy at the end of the file: change both together. In dark mode the official red stays on the menu panel and journal badges; text links and headings use `--link`. Use the variables (`--bg`, `--ink`, `--muted`, `--line`, `--link`), never hard-coded white or black, for anything new.
 - Links inside text are underlined (light red underline, stronger on hover) and one weight heavier than body text; publication buttons (DOI, PDF, Code) are red-outlined.
 - Main email: bianchini@diag.uniroma1.it. The envelope icon opens a small box (address, copy-icon button, mailto link) instead of a bare mailto link, because mailto does nothing on computers without a mail app.
 - Affiliations: SANGRIA team, LIG, Université Grenoble Alpes (Research Engineer); Processes, Services and Software Engineering group, DIAG, Sapienza University of Rome (PhD candidate).

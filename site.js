@@ -74,3 +74,31 @@
     if (e.key === "Escape" && drawer.classList.contains("open")) close();
   });
 })();
+
+/* Light/dark switch. The page starts in the theme saved by the visitor, otherwise the device setting
+   (an inline script in <head> applies the saved choice before the page is drawn). */
+(function () {
+  var btn = document.querySelector(".theme-btn");
+  if (!btn) return;
+  var root = document.documentElement;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function current() {
+    var t = root.getAttribute("data-theme");
+    if (t === "dark" || t === "light") return t;
+    return mq && mq.matches ? "dark" : "light";
+  }
+  function label() {
+    var next = current() === "dark" ? "light" : "dark";
+    var text = "Switch to " + next + " mode";
+    btn.setAttribute("aria-label", text);
+    btn.setAttribute("title", text);
+  }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    label();
+  });
+  if (mq && mq.addEventListener) mq.addEventListener("change", label);
+  label();
+})();
