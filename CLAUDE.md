@@ -10,8 +10,15 @@ Personal academic website of Filippo Bianchini, published with GitHub Pages from
 - After editing `style.css` or `site.js`, raise the version in `style.css?v=…` and `site.js?v=…` in every page (and `style.css?v=…` in `404.html`).
 - A new page also goes in the menu of every page and in `sitemap.xml`.
 - Text is in English. No promotional or celebratory wording.
+- Colour: official Sapienza red `#802433`. The name is written in one weight (no bold first name).
+- Style: sober and aligned; avoid decorative vertical colour bars, caption-like blocks and identical cards.
 - Main email: bianchini@diag.uniroma1.it. The envelope icon opens a small box (address, copy button, mailto link) instead of a bare mailto link, because mailto does nothing on computers without a mail app.
 - Affiliations: SANGRIA team, LIG, Université Grenoble Alpes (Research Engineer); Processes, Services and Software Engineering group, DIAG, Sapienza University of Rome (PhD candidate).
+
+## CV
+
+- The menu item "CV (PDF)" opens `Bianchini_CV_EN.pdf` in a new tab; `cv.html` only redirects to it (old links keep working).
+- To update the CV, upload the new PDF with the same name. The public PDF must not contain home address, date of birth, gender or nationality.
 
 ## Content rules
 

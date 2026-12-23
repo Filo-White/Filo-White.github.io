@@ -10,7 +10,7 @@
 @font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url(roboto-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --accent:#8c1d2f;      /* Sapienza red: links, headings, journal badge */
+  --accent:#802433;      /* Sapienza red (official: #802433, RGB 128 36 51, Pantone 202 C) */
   --conf:#3d5a80;        /* conference badge */
   --ws:#4f6d56;          /* workshop and project badge */
   --chap:#7a5c2e;        /* book chapter badge */
@@ -31,7 +31,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 /* header */
 .site-header{border-bottom:1px solid var(--line)}
 .header-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-top:14px;padding-bottom:14px}
-.brand{color:var(--ink);font-size:1.05rem}.brand:hover{text-decoration:none}
+.brand{color:var(--ink);font-size:1.05rem;font-weight:500}.brand:hover{text-decoration:none}
 .header-inner{flex-wrap:nowrap;justify-content:flex-start;gap:18px}
 .menu-btn{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
 .menu-btn .ic{width:15px;height:15px}
@@ -44,7 +44,7 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
   transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s linear .32s;box-shadow:4px 0 24px rgba(0,0,0,.18)}
 .drawer.open,.drawer:target{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 16px 28px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
-.drawer-name{font-size:1.05rem}
+.drawer-name{font-size:1.05rem;font-weight:500}
 .drawer-close{color:#fff;display:grid;place-items:center;width:34px;height:34px;border-radius:6px}
 .drawer-close .ic{width:18px;height:18px}
 .drawer-close:hover{background:rgba(255,255,255,.12)}
@@ -52,6 +52,15 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .drawer > a:hover{background:rgba(255,255,255,.10);text-decoration:none}
 .drawer > a[aria-current="page"]{background:rgba(255,255,255,.16);font-weight:500}
 .drawer a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.drawer-foot{margin-top:auto;padding:18px 28px 0;border-top:1px solid rgba(255,255,255,.18)}
+.drawer-label{font-size:.8rem;color:rgba(255,255,255,.7);margin:0 0 4px}
+.drawer-mail{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.92rem;margin:0 0 16px}
+.drawer-mail .email-addr{user-select:all}
+.drawer .copy-light{color:#fff;border-color:rgba(255,255,255,.6);font-size:.78rem}
+.drawer .copy-light:hover{background:#fff;color:var(--accent)}
+.drawer-icons{display:flex;flex-wrap:wrap;gap:16px;margin-top:6px}
+.drawer-icons a{color:#fff;font-size:1.25rem;line-height:1;opacity:.9}
+.drawer-icons a:hover{opacity:1}
 .drawer-overlay{position:fixed;inset:0;z-index:55;background:rgba(25,12,15,.38);opacity:0;pointer-events:none;transition:opacity .32s ease}
 .drawer.open + .drawer-overlay,.drawer:target + .drawer-overlay{opacity:1;pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.drawer,.drawer.open,.drawer:target,.drawer-overlay{transition:none}}
@@ -59,11 +68,13 @@ a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 /* text */
 main.container{padding-top:44px;padding-bottom:40px}
 h1{font-size:2.2rem;font-weight:300;line-height:1.2;margin:0 0 .5rem}
-h1.name{font-size:2.7rem}h1 b{font-weight:500}
+h1.name{font-size:2.6rem;font-weight:400;letter-spacing:-.01em}
 h2{font-size:1.45rem;font-weight:400;color:var(--accent);margin:2.6rem 0 .9rem}
 h3{font-size:1.12rem;font-weight:500;margin:1.6rem 0 .3rem}
 h4{font-size:.95rem;font-weight:500;color:var(--muted);margin:1rem 0 .4rem}
 p{margin:0 0 1rem}
+main p{max-width:86ch}
+.hero .desc{max-width:none}
 ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 .lead,.desc{color:var(--muted)}
 .desc{margin:.3rem 0 1rem;font-size:1rem}
@@ -87,18 +98,18 @@ ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 .social-small .email-pop{left:50%;transform:translateX(-50%);top:auto;bottom:calc(100% + 10px);text-align:left}
 .contact-line .email-addr{font-weight:400;margin-right:8px;user-select:all}
 .news{width:100%;border-collapse:collapse}
-.news th{text-align:left;font-weight:500;white-space:nowrap;padding:6px 26px 6px 0;vertical-align:top;font-size:.95rem}
-.news td{padding:6px 0;vertical-align:top}
+.news th{text-align:left;font-weight:400;color:var(--muted);white-space:nowrap;padding:7px 28px 7px 0;vertical-align:top;font-size:.93rem}
+.news td{padding:7px 0;vertical-align:top}
 
 /* publications */
 .pubs{list-style:none;padding:0;margin:0}
 .pubs li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:12px 0;margin:0;scroll-margin-top:12px}
-.pubs li:target{background:#fbf3f4;outline:6px solid #fbf3f4;border-radius:2px}
+.pubs li:target{background:#f9f1f2;outline:6px solid #f9f1f2;border-radius:2px}
 .abbr{align-self:start;text-align:center;color:#fff;font-size:.76rem;font-weight:500;padding:4px 6px;border-radius:3px;line-height:1.35;background:var(--accent)}
 .t-conf{background:var(--conf)}.t-ws{background:var(--ws)}.t-chap{background:var(--chap)}.t-pre{background:var(--pre)}
 .pt,.pa,.pv{display:block}.pt{font-weight:500}.pa,.pv{font-size:.95rem}.pv{font-style:italic;color:var(--muted)}
 .note{font-style:normal}
-.pl{display:inline-block;margin:6px 6px 0 0;font-size:.75rem;font-weight:400;border:1px solid var(--ink);color:var(--ink);border-radius:3px;padding:0 8px;line-height:1.7}
+.pl{display:inline-block;margin:6px 6px 0 0;font-size:.75rem;font-weight:400;border:1px solid #ced4da;color:var(--ink);border-radius:3px;padding:0 9px;line-height:1.75}
 .pl:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
 /* research, software, teaching, cv */
