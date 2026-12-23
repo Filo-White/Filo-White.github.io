@@ -1,0 +1,70 @@
+/* Email box under the envelope icon, and "Copy address" buttons. No external code. */
+(function () {
+  function closeAll(except) {
+    document.querySelectorAll(".email-btn[aria-expanded='true']").forEach(function (b) {
+      if (b === except) return;
+      b.setAttribute("aria-expanded", "false");
+      var p = document.getElementById(b.getAttribute("aria-controls"));
+      if (p) p.hidden = true;
+    });
+  }
+  document.querySelectorAll(".email-btn").forEach(function (btn) {
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      var pop = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") === "true";
+      closeAll(btn);
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      pop.hidden = open;
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".email-wrap")) closeAll(null);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAll(null);
+  });
+  document.querySelectorAll(".copy-btn").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var text = b.getAttribute("data-copy");
+      var done = function () {
+        var old = b.textContent;
+        b.textContent = "Copied";
+        setTimeout(function () { b.textContent = old; }, 1600);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var t = document.createElement("textarea");
+        t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand("copy"); done(); } finally { document.body.removeChild(t); }
+      }
+    });
+  });
+})();
+
+/* Side menu. Without JavaScript it still opens through the #drawer anchor (CSS :target). */
+(function () {
+  var drawer = document.getElementById("drawer");
+  var btn = document.querySelector(".menu-btn");
+  if (!drawer || !btn) return;
+  var closers = document.querySelectorAll(".drawer-close, .drawer-overlay");
+  function open() {
+    drawer.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+    var first = drawer.querySelector(".drawer > a[href$='.html']");
+    setTimeout(function () { (drawer.querySelector("a[aria-current]") || first).focus(); }, 50);
+  }
+  function close() {
+    drawer.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    btn.focus();
+  }
+  btn.addEventListener("click", function (e) { e.preventDefault(); open(); });
+  closers.forEach(function (c) { c.addEventListener("click", function (e) { e.preventDefault(); close(); }); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && drawer.classList.contains("open")) close();
+  });
+})();
