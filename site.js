@@ -1,4 +1,4 @@
-/* Email box under the envelope icon, and "Copy address" buttons. No external code. */
+/* Email box under the envelope icon, and copy buttons (copy icon, check icon once copied). No external code. */
 (function () {
   function closeAll(except) {
     document.querySelectorAll(".email-btn[aria-expanded='true']").forEach(function (b) {
@@ -24,13 +24,19 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") closeAll(null);
   });
+  var status = document.getElementById("copy-status");
   document.querySelectorAll(".copy-btn").forEach(function (b) {
     b.addEventListener("click", function () {
       var text = b.getAttribute("data-copy");
       var done = function () {
-        var old = b.textContent;
-        b.textContent = "Copied";
-        setTimeout(function () { b.textContent = old; }, 1600);
+        b.classList.add("copied");
+        b.setAttribute("title", "Copied");
+        if (status) status.textContent = "Email address copied";
+        setTimeout(function () {
+          b.classList.remove("copied");
+          b.setAttribute("title", "Copy email address");
+          if (status) status.textContent = "";
+        }, 1600);
       };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done);

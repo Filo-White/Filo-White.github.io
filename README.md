@@ -14,7 +14,8 @@ Content follows the Researcher Master Database of the "Profilo_personale_ricerca
 | `software.html` | Software and datasets |
 | `teaching.html` | Courses, tutoring, thesis supervision, seminars |
 | `talks-service.html` | Talks, program committees, journal reviewing |
-| `Bianchini_CV_EN.pdf` | CV (English), opened by the menu item "CV (PDF)"; `cv.html` redirects to it |
+| `cv.html` | CV page with links to the English and Italian PDFs |
+| `Bianchini_CV_EN.pdf`, `Bianchini_CV_IT.pdf` | CV in English and Italian (public versions, without home address or date of birth) |
 | `404.html` | Page shown for missing URLs |
 | `style.css` | All styles (colours are the variables at the top) |
 | `roboto-*.woff2` | Roboto font files (SIL Open Font License) |
@@ -34,7 +35,7 @@ The header (menu) and footer (profile links) are repeated in each HTML file: whe
 - **New project:** copy an `<article class="project">…</article>` block in `research.html`.
 - **Colours:** change the variables at the top of `style.css`.
 - **After editing the CSS:** raise the version in `style.css?v=…` in all HTML files (e.g. `v=1` → `v=2`), otherwise browsers keep showing the old cached style.
-- **Photo or CV:** upload `profile.jpg` or `Bianchini_CV_EN.pdf` with Add file → Upload files, using the same name so it replaces the old file. The public CV must not contain home address or date of birth.
+- **Photo or CV:** upload `profile.jpg` or `Bianchini_CV_EN.pdf` / `Bianchini_CV_IT.pdf` with Add file → Upload files, using the same name so it replaces the old file. The public CV must not contain home address or date of birth.
 - **New page:** add it to the menu of every page and to `sitemap.xml`.
 
 ## Local preview
