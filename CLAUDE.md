@@ -12,6 +12,7 @@ Personal academic website of Filippo Bianchini, published with GitHub Pages from
 - Text is in English. No promotional or celebratory wording.
 - Colour: official Sapienza red `#802433`. The name is written in one weight (no bold first name).
 - Style: sober and aligned; avoid decorative vertical colour bars, caption-like blocks and identical cards.
+- Links inside text are underlined (light red underline, stronger on hover) and one weight heavier than body text; publication buttons (DOI, PDF, Code) are red-outlined.
 - Main email: bianchini@diag.uniroma1.it. The envelope icon opens a small box (address, copy-icon button, mailto link) instead of a bare mailto link, because mailto does nothing on computers without a mail app.
 - Affiliations: SANGRIA team, LIG, Université Grenoble Alpes (Research Engineer); Processes, Services and Software Engineering group, DIAG, Sapienza University of Rome (PhD candidate).
 

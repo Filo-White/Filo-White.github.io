@@ -117,8 +117,8 @@ ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 .t-conf{background:var(--conf)}.t-ws{background:var(--ws)}.t-chap{background:var(--chap)}.t-pre{background:var(--pre)}
 .pt,.pa,.pv{display:block}.pt{font-weight:500}.pa,.pv{font-size:.95rem}.pv{font-style:italic;color:var(--muted)}
 .note{font-style:normal}
-.pl{display:inline-block;margin:6px 6px 0 0;font-size:.75rem;font-weight:400;border:1px solid #ced4da;color:var(--ink);border-radius:3px;padding:0 9px;line-height:1.75}
-.pl:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.pl{display:inline-block;margin:6px 6px 0 0;font-size:.75rem;font-weight:500;border:1px solid rgba(128,36,51,.45);color:var(--accent);border-radius:3px;padding:0 9px;line-height:1.75}
+.pl:hover{background:var(--accent);border-color:var(--accent);color:#fff;text-decoration:none}
 
 /* research, software, teaching, cv */
 .lines dt{font-weight:500;margin-top:1rem}.lines dd{margin:0}
@@ -156,3 +156,11 @@ ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 .cv-list .ic{width:26px;height:26px;color:var(--accent);flex-shrink:0}
 .cv-lang{display:block;font-size:1.08rem;font-weight:400}
 .cv-meta{display:block;font-size:.85rem;color:var(--muted)}
+
+/* Links inside text: a bit heavier than body text and always underlined */
+main :is(p,td,li,h3) a:not(.pl):not(.cv-list a),
+.hero .desc a{font-weight:400;text-decoration:underline;text-decoration-color:rgba(128,36,51,.4);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s}
+main :is(p,td,li,h3) a:not(.pl):not(.cv-list a):hover,
+.hero .desc a:hover{text-decoration-color:var(--accent);text-decoration-thickness:2px}
+main h3 a{font-weight:500}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
