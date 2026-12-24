@@ -171,25 +171,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 .theme-btn{display:none;place-items:center;width:38px;height:38px;margin-left:auto;padding:0;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer}
 .js .theme-btn{display:grid}
 .theme-btn:hover{border-color:var(--link);color:var(--link)}
-.theme-btn .ic{width:17px;height:17px}
+.theme-btn .ic{width:19px;height:19px}
 .theme-btn .i-sun{display:none}
 
-/* Dark theme: "Bordeaux scuro". Used when the visitor picks it, or when the device is set to dark
-   and the visitor has not picked light. The official red stays on the menu panel and journal badges;
+/* Dark theme: "Bordeaux scuro". The site always opens in the light theme; the dark one is used only
+   when the visitor picks it with the sun/moon button (the choice is remembered in the browser). The official red stays on the menu panel and journal badges;
    text links and headings use a lighter shade of the same red, which reads on a dark background. */
 :root[data-theme="dark"]{
   --ink:#ece3e4;--muted:#a8999c;--line:#36292c;--bg:#1b1416;
   --link:#eba3ad;--link-line:rgba(235,163,173,.45);--tint:#3a2328;--overlay:rgba(0,0,0,.55);--shadow:rgba(0,0,0,.5);
   color-scheme:dark;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-  --ink:#ece3e4;--muted:#a8999c;--line:#36292c;--bg:#1b1416;
-  --link:#eba3ad;--link-line:rgba(235,163,173,.45);--tint:#3a2328;--overlay:rgba(0,0,0,.55);--shadow:rgba(0,0,0,.5);
-  color-scheme:dark;
-  }
-  :root:not([data-theme="light"]) .theme-btn .i-moon{display:none}
-  :root:not([data-theme="light"]) .theme-btn .i-sun{display:block}
 }
 :root[data-theme="dark"] .theme-btn .i-moon{display:none}
 :root[data-theme="dark"] .theme-btn .i-sun{display:block}

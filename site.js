@@ -75,30 +75,26 @@
   });
 })();
 
-/* Light/dark switch. The page starts in the theme saved by the visitor, otherwise the device setting
+/* Light/dark switch. The site opens in the light theme; dark is used only when the visitor picks it
    (an inline script in <head> applies the saved choice before the page is drawn). */
 (function () {
   var btn = document.querySelector(".theme-btn");
   if (!btn) return;
   var root = document.documentElement;
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
-  function current() {
-    var t = root.getAttribute("data-theme");
-    if (t === "dark" || t === "light") return t;
-    return mq && mq.matches ? "dark" : "light";
-  }
-  function label() {
-    var next = current() === "dark" ? "light" : "dark";
-    var text = "Switch to " + next + " mode";
+  var meta = document.querySelector('meta[name="theme-color"]');
+  function current() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
+  function sync() {
+    var dark = current() === "dark";
+    var text = dark ? "Switch to light mode" : "Switch to dark mode";
     btn.setAttribute("aria-label", text);
     btn.setAttribute("title", text);
+    if (meta) meta.setAttribute("content", dark ? "#1b1416" : "#ffffff");
   }
   btn.addEventListener("click", function () {
     var next = current() === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
+    if (next === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
     try { localStorage.setItem("theme", next); } catch (e) {}
-    label();
+    sync();
   });
-  if (mq && mq.addEventListener) mq.addEventListener("change", label);
-  label();
+  sync();
 })();
