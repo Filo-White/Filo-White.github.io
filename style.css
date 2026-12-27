@@ -193,7 +193,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 .news-list li{margin:0 0 10px;padding-left:0}
 .news-list .date{color:var(--muted);font-size:.9rem;margin-right:12px;white-space:nowrap}
 /* Two halves of equal width; each block is centred in its half, so the pair mirrors exactly around the page centre */
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:28px;margin-top:10px;text-align:center;max-width:86ch}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;row-gap:28px;margin-top:10px;text-align:center}
 .contact-grid > div{display:flex;flex-direction:column;align-items:center}
 .contact-grid .logo{display:flex;align-items:flex-end;justify-content:center;height:48px}
 .contact-grid h3{justify-content:center}
@@ -213,10 +213,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 :root[data-theme="dark"] .logo .logo-dark{display:inline}
 /* Home: thin line between the header (photo, name) and the text; it fades out to the right */
 .hero{margin-bottom:0}
-.hero-sep{border:0;height:1px;margin:36px 0 34px;max-width:86ch;background:linear-gradient(to right,#d6d9de 0%,#d6d9de 55%,transparent 100%)}
-:root[data-theme="dark"] .hero-sep{background:linear-gradient(to right,#4a3a3d 0%,#4a3a3d 55%,transparent 100%)}
+.hero-sep{border:0;height:1px;margin:36px 0 34px;background:linear-gradient(to right,transparent 0%,#d6d9de 12%,#d6d9de 88%,transparent 100%)}
+:root[data-theme="dark"] .hero-sep{background:linear-gradient(to right,transparent 0%,#4a3a3d 12%,#4a3a3d 88%,transparent 100%)}
 .intro{font-size:1.12rem;line-height:1.7;color:var(--ink);max-width:77ch}
 .news-list li{max-width:86ch}
 @media (max-width:720px){
   .contact-grid{grid-template-columns:1fr;gap:30px}
+}
+
+/* Home: text uses the full width of the page column, so the margins left and right are the same */
+.home-body{font-size:1.06rem}
+.home-body p,.home-body .news-list li{max-width:none}
+.hero .portrait{width:180px;height:240px}
+.hero h1.name{font-size:2.9rem}
+.hero .desc{font-size:1rem}
+@media (max-width:720px){
+  .home-body{font-size:1rem}
+  .hero .portrait{width:132px;height:176px}
+  .hero h1.name{font-size:2.2rem}
 }
