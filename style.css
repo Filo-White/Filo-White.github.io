@@ -355,3 +355,20 @@ button.pl .ic{width:10px;height:10px}
   .ychart{gap:12px}
 }
 mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 1px var(--link-line)}
+
+/* Software & Data page */
+.orgs{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px;margin-top:6px}
+.org{display:flex;gap:16px;align-items:flex-start}
+.org h3{font-size:1.02rem;font-weight:500;margin:2px 0 4px;word-break:break-word}
+.org h3 a{color:var(--ink)}
+.org h3 a:hover{color:var(--link)}
+.org p{margin:0;font-size:.95rem;line-height:1.6;color:var(--muted)}
+.repo-btn{display:inline-flex!important;align-items:center;gap:6px;flex-shrink:0;margin:4px 0 0!important;font-size:.8rem!important;padding:2px 11px!important}
+.repo-btn .ic{width:13px;height:13px}
+.sw > p{margin:0 0 4px}
+.sw .facts dd a{word-break:break-word}
+@media (max-width:720px){
+  .orgs{grid-template-columns:1fr}
+}
+.sw .facts dt{align-self:start;padding-top:1px}
+.sw .facts dt .ic{margin-top:1px}
