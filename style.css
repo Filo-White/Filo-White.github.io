@@ -413,3 +413,5 @@ mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 
   .home-body p,.home-body .news-list li,.page-body > p,.page-body .project > p,.page-body .rline p,.page-body .thesis p{text-align:left}
 }
 .menu-btn:focus-visible,.nav-r .menu-btn:focus-visible{outline:none;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
+/* contact blocks at the end of the home stay centred */
+.home-body .contact-grid p,.home-body .contact-grid li{text-align:center;-webkit-hyphens:manual;hyphens:manual}
