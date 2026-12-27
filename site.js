@@ -69,6 +69,11 @@
     btn.focus();
   }
   btn.addEventListener("click", function (e) { e.preventDefault(); open(); });
+  /* once the name has scrolled away, the button gets a light background so it stays readable over the text */
+  var header = document.querySelector(".site-header");
+  function onScroll() { document.documentElement.classList.toggle("is-scrolled", window.scrollY > (header ? header.offsetHeight - 10 : 60)); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
   closers.forEach(function (c) { c.addEventListener("click", function (e) { e.preventDefault(); close(); }); });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && drawer.classList.contains("open")) close();
@@ -78,23 +83,24 @@
 /* Light/dark switch. The site opens in the light theme; dark is used only when the visitor picks it
    (an inline script in <head> applies the saved choice before the page is drawn). */
 (function () {
-  var btn = document.querySelector(".theme-btn");
-  if (!btn) return;
+  var btns = document.querySelectorAll(".theme-btn");
+  if (!btns.length) return;
   var root = document.documentElement;
   var meta = document.querySelector('meta[name="theme-color"]');
   function current() { return root.getAttribute("data-theme") === "dark" ? "dark" : "light"; }
   function sync() {
     var dark = current() === "dark";
     var text = dark ? "Switch to light mode" : "Switch to dark mode";
-    btn.setAttribute("aria-label", text);
-    btn.setAttribute("title", text);
+    btns.forEach(function (b) { b.setAttribute("aria-label", text); b.setAttribute("title", text); });
     if (meta) meta.setAttribute("content", dark ? "#1b1416" : "#ffffff");
   }
-  btn.addEventListener("click", function () {
-    var next = current() === "dark" ? "light" : "dark";
-    if (next === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
-    try { localStorage.setItem("theme", next); } catch (e) {}
-    sync();
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var next = current() === "dark" ? "light" : "dark";
+      if (next === "dark") root.setAttribute("data-theme", "dark"); else root.removeAttribute("data-theme");
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
   });
   sync();
 })();

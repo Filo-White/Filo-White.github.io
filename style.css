@@ -31,20 +31,43 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 .ic{width:1em;height:1em;fill:currentColor;display:block}
 
 /* header */
-.site-header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line)}
-[id]{scroll-margin-top:84px}
-.header-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px 24px;padding-top:14px;padding-bottom:14px}
+.site-header{position:relative;z-index:40;background:var(--bg)}
+[id]{scroll-margin-top:24px}
+.header-inner{display:flex;align-items:center;min-height:72px;padding-top:12px;padding-bottom:12px}
 .brand{color:var(--ink);font-size:1.05rem;font-weight:500}.brand:hover{text-decoration:none}
-.header-inner{flex-wrap:nowrap;justify-content:flex-start;gap:18px}
-.menu-btn{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:.95rem;border:1px solid var(--line);border-radius:6px;padding:5px 12px}
-.menu-btn .ic{width:15px;height:15px}
-.menu-btn:hover{border-color:var(--link);color:var(--link);text-decoration:none}
+/* menu button: three lines, fixed at the top right; the name in the header scrolls away */
+.menu-btn{position:fixed;z-index:50;top:14px;right:max(12px,calc((100vw - var(--width))/2 + 12px));
+  width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);
+  background:transparent;transition:background-color .2s ease,box-shadow .2s ease,right .25s ease,top .2s ease}
+.menu-btn:hover{text-decoration:none;color:var(--link)}
+/* The button never covers the text: on wide screens it sits in the right margin, outside the text column,
+   from the start. On narrow screens there is no margin, so once the page is scrolled a thin band appears
+   at the top and holds the button. Variant W: plain lines on the page colour. Variant R: red circle, white lines. */
+.nav-band{position:fixed;z-index:45;top:0;left:0;right:0;height:60px;background:var(--bg);border-bottom:1px solid var(--line);
+  transform:translateY(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+@media (min-width:1100px){
+  .menu-btn{right:calc((100vw - 1000px)/2 - 36px)}
+}
+@media (max-width:1099px){
+  .is-scrolled .nav-band{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+  .is-scrolled .menu-btn{top:8px}
+  [id]{scroll-margin-top:76px}
+}
+.nav-r .menu-btn{background:var(--accent);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.nav-r .menu-btn:hover{color:#fff;opacity:.88}
+.nav-r .menu-btn:focus-visible{outline-color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.nav-band,.is-scrolled .menu-btn{transition:none}}
+.burger{display:flex;flex-direction:column;gap:6px;width:24px}
+.burger i{display:block;height:2px;border-radius:1px;background:currentColor;transition:width .2s ease}
+.burger i:nth-child(2){width:18px;margin-left:auto}
+.menu-btn:hover .burger i:nth-child(2){width:24px}
+.menu-btn:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 
-/* side menu: slides in from the left */
-.drawer{position:fixed;top:0;left:0;bottom:0;z-index:60;width:min(350px,88vw);background:var(--accent);color:#fff;
+/* side menu: slides in from the right, on the side of the menu button */
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(350px,88vw);background:var(--accent);color:#fff;
   display:flex;flex-direction:column;padding:0 0 24px;overflow-y:auto;
-  transform:translateX(-100%);visibility:hidden;
-  transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s linear .32s;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+  transform:translateX(100%);visibility:hidden;
+  transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s linear .32s;box-shadow:-4px 0 24px rgba(0,0,0,.18)}
 .drawer.open,.drawer:target{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s}
 .drawer-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 16px 28px;border-bottom:1px solid rgba(255,255,255,.18);margin-bottom:10px}
 .drawer-name{font-size:1.05rem;font-weight:500}
@@ -115,7 +138,7 @@ ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 
 /* publications */
 .pubs{list-style:none;padding:0;margin:0}
-.pubs li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:12px 0;margin:0;scroll-margin-top:84px}
+.pubs li{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:12px 0;margin:0;scroll-margin-top:24px}
 .pubs li:target{background:var(--tint);outline:6px solid var(--tint);border-radius:2px}
 .abbr{align-self:start;text-align:center;color:#fff;font-size:.76rem;font-weight:500;padding:4px 6px;border-radius:3px;line-height:1.35;background:var(--accent)}
 .t-conf{background:var(--conf)}.t-ws{background:var(--ws)}.t-chap{background:var(--chap)}.t-pre{background:var(--pre)}
@@ -170,10 +193,21 @@ main h3 a{font-weight:500}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
 
 /* Theme switch (sun/moon). Shown only when JavaScript runs. */
-.theme-btn{display:none;place-items:center;width:38px;height:38px;margin-left:auto;padding:0;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;cursor:pointer}
-.js .theme-btn{display:grid}
-.theme-btn:hover{border-color:var(--link);color:var(--link)}
-.theme-btn .ic{width:19px;height:19px}
+.theme-btn{cursor:pointer;font:inherit;padding:0;background:transparent;border:0}
+.theme-btn .ic{width:17px;height:17px}
+.drawer-tools{display:flex;align-items:center;gap:4px}
+.drawer-theme{display:none;place-items:center;width:34px;height:34px;border-radius:6px;color:#fff}
+.js .drawer-theme{display:grid}
+.drawer-theme:hover{background:rgba(255,255,255,.12)}
+.drawer-theme:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.js-theme{display:none}.js .js-theme{display:inline}
+.foot-theme{display:inline;color:var(--muted);font-size:1em;line-height:inherit;font-weight:inherit}
+.foot-theme .i-moon,.foot-theme .i-sun{margin-right:5px}
+.foot-theme .ic{display:inline-block;width:13px;height:13px;vertical-align:-2px}
+.foot-theme:hover{color:var(--link)}
+.foot-theme .t-light{display:none}
+:root[data-theme="dark"] .foot-theme .t-dark{display:none}
+:root[data-theme="dark"] .foot-theme .t-light{display:inline}
 .theme-btn .i-sun{display:none}
 
 /* Dark theme: "Bordeaux scuro". The site always opens in the light theme; the dark one is used only
@@ -372,3 +406,10 @@ mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 
 }
 .sw .facts dt{align-self:start;padding-top:1px}
 .sw .facts dt .ic{margin-top:1px}
+
+/* Justified body text, with hyphenation so that narrow columns do not open wide gaps */
+.home-body p,.home-body .news-list li,.page-body > p,.page-body .project > p,.page-body .rline p,.page-body .thesis p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:600px){
+  .home-body p,.home-body .news-list li,.page-body > p,.page-body .project > p,.page-body .rline p,.page-body .thesis p{text-align:left}
+}
+.menu-btn:focus-visible,.nav-r .menu-btn:focus-visible{outline:none;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
