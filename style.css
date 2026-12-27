@@ -185,9 +185,9 @@ ul{padding-left:1.2rem}li{margin-bottom:.4rem}
 .cv-meta{display:block;font-size:.85rem;color:var(--muted)}
 
 /* Links inside text: a bit heavier than body text and always underlined */
-main :is(p,td,li,h3) a:not(.pl):not(.cv-list a),
+main :is(p,td,li,h3) a:not(.pl):not(.cv-list a):not(.it-title a),
 .hero .desc a{font-weight:400;text-decoration:underline;text-decoration-color:var(--link-line);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s}
-main :is(p,td,li,h3) a:not(.pl):not(.cv-list a):hover,
+main :is(p,td,li,h3) a:not(.pl):not(.cv-list a):not(.it-title a):hover,
 .hero .desc a:hover{text-decoration-color:var(--link);text-decoration-thickness:2px}
 main h3 a{font-weight:500}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
@@ -420,3 +420,37 @@ mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 
 /* Teaching page */
 .tnote{margin:18px 0 0;font-size:.97rem;color:var(--muted)}
 .plain .rline p{text-align:left}
+
+/* Talks & Service page (list style after Flavia Monti's Service page) */
+.svc-sec{margin-top:34px}
+.svc-page h2{margin-bottom:10px}
+.year-h{font-size:1rem;font-weight:500;color:var(--muted);margin:22px 0 2px}
+.svc-page h2 + .year-h{margin-top:4px}
+.item-list{list-style:none;margin:0;padding:0}
+.item-list li{position:relative;padding:11px 0 11px 22px;border-bottom:1px solid var(--line);max-width:none}
+.item-list li:last-child{border-bottom:0}
+.item-list li::before{content:"";position:absolute;left:3px;top:1.15em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+:root[data-theme="dark"] .item-list li::before{background:var(--link)}
+.tag{display:inline-block;margin-left:4px;padding:0 10px;border-radius:999px;background:var(--tint);color:var(--accent);font-size:.78rem;font-weight:500;line-height:1.65;white-space:nowrap;vertical-align:1px}
+:root[data-theme="dark"] .tag{color:var(--link)}
+.it-title,.it-venue,.it-when{display:block}
+.it-title{font-weight:500;line-height:1.45}
+.svc-page .it-title a{color:var(--ink);text-decoration:none;border-bottom:0;background:none}
+.svc-page .it-title a:hover{color:var(--link);text-decoration:underline;text-decoration-color:var(--link-line)}
+.it-venue{font-size:.95rem;margin-top:3px}
+.it-when{font-size:.88rem;color:var(--muted);margin-top:1px}
+.svc-intro{margin:0 0 4px}
+.rev-list li{padding-top:6px;padding-bottom:6px;border-bottom:0}
+.rev-list li::before{top:.95em}
+/* CV page */
+.cvs{display:grid;grid-template-columns:repeat(2,max-content);gap:18px 56px;margin-top:22px}
+.cvi{display:flex;align-items:center;gap:14px;color:var(--ink);line-height:1.35}
+.cvi:hover{text-decoration:none}
+.cvi:hover strong{color:var(--link)}
+.cvi strong{display:block;font-size:1.02rem;font-weight:500}
+.cvi .pid{display:block;font-size:.85rem;color:var(--muted)}
+.cvi .rline-ic{width:44px;height:44px}
+.cvi .rline-ic .ic{width:19px;height:19px}
+@media (max-width:600px){
+  .cvs{grid-template-columns:1fr}
+}

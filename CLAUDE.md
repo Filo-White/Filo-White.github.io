@@ -23,7 +23,7 @@ Personal academic website of Filippo Bianchini, published with GitHub Pages from
 
 ## CV
 
-- `cv.html` links to two PDFs: `Bianchini_CV_EN.pdf` (English) and `Bianchini_CV_IT.pdf` (Italian), both opening in a new tab.
+- `cv.html` (28/12/2026): one intro sentence and two download entries without borders (PDF icon in a round tint, language, page count), in line with the profile links on Publications. It links to two PDFs: `Bianchini_CV_EN.pdf` (English) and `Bianchini_CV_IT.pdf` (Italian), both opening in a new tab.
 - To update a CV, upload the new PDF with the same name. The public PDFs must not contain home address, date of birth, gender or nationality.
 
 ## Content rules
@@ -44,4 +44,4 @@ The source of truth is the Researcher Master Database kept outside this reposito
 - Edits made by Filippo directly on GitHub (27/12/2026) and kept in the generator: Software page, Filo-White line "My personal account, with the code of most of the software I have developed."; Research page, SAFE-CITIES: Filippo's dates (July 2024 – April 2025) are in the Role row; "Project period" keeps the official CORDIS dates (November 2022 – June 2025), as agreed on 27/12/2026.
 - No name at the top left on any page (decision of 27/12/2026): the header is empty and only the red menu button is shown.
 - Teaching page (`teaching.html`, 28/12/2026): short intro; "University courses" (San Raffaele, Tuscia) and "Tutoring and teaching assistance" (three Sapienza courses) in the same layout as the projects, with rows Role / Period / Programme (with CFU) / Instructor(s); "Seminars and training" as a dated list like the home news. No thesis supervision section (removed at Filippo's request).
-
+- Talks & Service page (`talks-service.html`, 28/12/2026): list style taken from Flavia Monti's Service page (red dot bullets, thin separators, acronym in a round tag). "Talks" grouped by year: title (linked to `publications.html#id` when the paper is in `papers.bib`), full venue name with acronym tag, then month, city and notes (presented online, recorded talk, poster) in grey. Only talks Filippo gave himself (in the Europass CV the presenter is the underlined name). ISM 2025 has two talks (SETTE and DIA). "Program committees": full conference name, acronym tag, track below; no edition numbers ("39th" etc.) to avoid errors. "Journal reviewing": ORCID total, then journal, publisher and a tag with the number of reviews.
