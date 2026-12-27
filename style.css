@@ -33,10 +33,10 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 /* header */
 .site-header{position:relative;z-index:40;background:var(--bg)}
 [id]{scroll-margin-top:24px}
-.header-inner{display:flex;align-items:center;min-height:72px;padding-top:12px;padding-bottom:12px}
+.header-inner{display:flex;align-items:center;min-height:60px;padding-top:8px;padding-bottom:8px}
 .brand{color:var(--ink);font-size:1.05rem;font-weight:500}.brand:hover{text-decoration:none}
 /* menu button: three lines, fixed at the top right; the name in the header scrolls away */
-.menu-btn{position:fixed;z-index:50;top:14px;right:max(12px,calc((100vw - var(--width))/2 + 12px));
+.menu-btn{position:fixed;z-index:50;top:8px;right:max(12px,calc((100vw - var(--width))/2 + 12px));
   width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink);
   background:transparent;transition:background-color .2s ease,box-shadow .2s ease,right .25s ease,top .2s ease}
 .menu-btn:hover{text-decoration:none;color:var(--link)}
@@ -95,7 +95,7 @@ a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){.drawer,.drawer.open,.drawer:target,.drawer-overlay{transition:none}}
 
 /* text */
-main.container{padding-top:44px;padding-bottom:40px;width:100%;flex:1 0 auto}
+main.container{padding-top:20px;padding-bottom:40px;width:100%;flex:1 0 auto}
 h1{font-size:2.2rem;font-weight:300;line-height:1.2;margin:0 0 .5rem}
 h1.name{font-size:2.6rem;font-weight:400;letter-spacing:-.01em}
 h2{font-size:1.45rem;font-weight:400;color:var(--link);margin:2.6rem 0 .9rem}
@@ -415,3 +415,4 @@ mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 
 .menu-btn:focus-visible,.nav-r .menu-btn:focus-visible{outline:none;border-radius:50%;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--accent)}
 /* contact blocks at the end of the home stay centred */
 .home-body .contact-grid p,.home-body .contact-grid li{text-align:center;-webkit-hyphens:manual;hyphens:manual}
+:root[data-theme="dark"] .foot-theme .i-sun{display:inline}
