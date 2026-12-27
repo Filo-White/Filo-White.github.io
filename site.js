@@ -98,3 +98,139 @@
   });
   sync();
 })();
+
+/* Publications: group by year or type, filter, search, BibTeX, downloads of the shown entries */
+(function () {
+  var list = document.getElementById("pub-list");
+  if (!list) return;
+  var items = [].slice.call(list.querySelectorAll("li[data-year]"));
+  var total = items.length;
+  var groups = JSON.parse(list.getAttribute("data-groups"));
+  var years = [];
+  items.forEach(function (li) { var y = li.getAttribute("data-year"); if (years.indexOf(y) < 0) years.push(y); });
+  years.sort(function (a, b) { return b - a; });
+  var state = { view: "year", type: "all", words: [] };
+  var countEl = document.getElementById("pub-count"), emptyEl = document.getElementById("pub-empty");
+
+  function fold(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  /* Each word of the search must be the beginning of a word of the entry (title, authors, venue, publisher, type) */
+  items.forEach(function (li) { li._w = li.getAttribute("data-text").split(" "); });
+  function matches(li) {
+    if (state.type !== "all" && li.getAttribute("data-group") !== state.type) return false;
+    if (!state.words.length) return true;
+    return state.words.every(function (q) { return li._w.some(function (w) { return w.indexOf(q) === 0; }); });
+  }
+  var orig = new WeakMap();
+  function highlight(li) {
+    ["pt", "pa", "pv"].forEach(function (c) {
+      var el = li.querySelector("." + c);
+      if (!orig.has(el)) orig.set(el, el.innerHTML);
+      el.innerHTML = orig.get(el);
+      if (!state.words.length || li.hidden) return;
+      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(function (node) {
+        var txt = node.nodeValue, out = document.createDocumentFragment(), last = 0, m, re = /[A-Za-z0-9\u00C0-\u024F]+/g, hit = false;
+        while ((m = re.exec(txt))) {
+          var f = fold(m[0]), len = 0;
+          state.words.forEach(function (q) { if (f.indexOf(q) === 0 && q.length > len) len = q.length; });
+          if (!len) continue;
+          hit = true;
+          out.appendChild(document.createTextNode(txt.slice(last, m.index)));
+          var mk = document.createElement("mark"); mk.className = "hl"; mk.textContent = m[0].slice(0, len);
+          out.appendChild(mk); last = m.index + len;
+        }
+        if (!hit) return;
+        out.appendChild(document.createTextNode(txt.slice(last)));
+        node.parentNode.replaceChild(out, node);
+      });
+    });
+  }
+  function section(id, title) {
+    var s = document.createElement("section"); s.className = "pub-group"; if (id) s.id = id;
+    var h = document.createElement("h3"); h.className = "group-h"; h.textContent = title;
+    var c = document.createElement("span"); c.className = "gcount"; h.appendChild(c);
+    var ol = document.createElement("ol"); ol.className = "pubs";
+    s.appendChild(h); s.appendChild(ol); return s;
+  }
+  function render() {
+    var keys = state.view === "year" ? years.map(function (y) { return [y, y]; }) : groups;
+    list.innerHTML = "";
+    var shown = 0;
+    keys.forEach(function (k) {
+      var s = section(state.view === "year" ? "y" + k[0] : "t-" + k[0], k[1]);
+      var ol = s.querySelector("ol"), n = 0;
+      items.forEach(function (li) {
+        var inGroup = state.view === "year" ? li.getAttribute("data-year") === k[0] : li.getAttribute("data-group") === k[0];
+        if (!inGroup) return;
+        var ok = matches(li);
+        li.hidden = !ok; if (ok) n++;
+        highlight(li);
+        ol.appendChild(li);
+      });
+      s.querySelector(".gcount").textContent = n;
+      s.hidden = n === 0; shown += n;
+      list.appendChild(s);
+    });
+    countEl.textContent = shown === total ? "Showing all " + total + " publications" : "Showing " + shown + " of " + total + " publications";
+    emptyEl.hidden = shown > 0;
+  }
+
+  document.querySelectorAll(".seg button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.view = b.getAttribute("data-view");
+      document.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  document.querySelectorAll(".chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      state.type = b.getAttribute("data-type");
+      document.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  var q = document.getElementById("pub-q");
+  q.addEventListener("input", function () {
+    state.words = fold(q.value).split(/[^a-z0-9]+/).filter(Boolean);
+    render();
+  });
+
+  list.addEventListener("click", function (e) {
+    var btn = e.target.closest(".bib-btn");
+    if (btn) {
+      var box = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      box.hidden = open;
+      return;
+    }
+    var cp = e.target.closest(".bib-copy");
+    if (cp) {
+      var text = cp.parentNode.querySelector("pre").textContent;
+      var done = function () { cp.classList.add("copied"); setTimeout(function () { cp.classList.remove("copied"); }, 1600); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done);
+      else { var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); done(); } finally { document.body.removeChild(t); } }
+    }
+  });
+
+  /* When a filter or a search is active, the download contains only the entries shown */
+  document.querySelectorAll(".pdl .dl").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var vis = items.filter(function (li) { return !li.hidden; });
+      if (vis.length === total) return;
+      e.preventDefault();
+      var fmt = a.getAttribute("data-fmt"), body, mime;
+      if (fmt === "bib") { body = vis.map(function (li) { return li.querySelector(".bib pre").textContent; }).join("\n\n") + "\n"; mime = "application/x-bibtex"; }
+      else if (fmt === "ris") { body = vis.map(function (li) { return li.getAttribute("data-ris"); }).join("\n\n") + "\n"; mime = "application/x-research-info-systems"; }
+      else { body = "\ufeff" + list.getAttribute("data-csvhead") + "\r\n" + vis.map(function (li) { return li.getAttribute("data-csv"); }).join("\r\n") + "\r\n"; mime = "text/csv"; }
+      var url = URL.createObjectURL(new Blob([body], { type: mime + ";charset=utf-8" }));
+      var tmp = document.createElement("a"); tmp.href = url; tmp.download = "Bianchini_publications_selection." + fmt;
+      document.body.appendChild(tmp); tmp.click(); document.body.removeChild(tmp);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    });
+  });
+
+  render();
+  if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+})();

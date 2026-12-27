@@ -1,0 +1,455 @@
+TY  - JOUR
+AU  - Sabetta, Nicolò
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Costantino, Francesco
+AU  - Lorenzo, Letizia
+AU  - Mecella, Massimo
+AU  - Rossi, Jacopo
+AU  - Colabianchi, Silvia
+TI  - Teaming or Friction? Human–AI Collaboration with a Multimodal Digital Intelligent Assistant in Assembly Manufacturing
+T2  - Computers in Industry
+PY  - 2027
+VL  - 182
+SP  - 104563
+PB  - Elsevier
+DO  - 10.1016/j.compind.2026.104563
+UR  - https://doi.org/10.1016/j.compind.2026.104563
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Bianchini, Edoardo
+AU  - Boyault, Cyril
+AU  - Folco, Eric G.
+AU  - Proponnet-Guerault, Mathilde
+AU  - Vuillerme, Nicolas
+AU  - Mecella, Massimo
+TI  - A Quantization-Aware Evaluation Framework for Medical Language Model Selection in RAG Clinical Pipelines
+T2  - Emerging Trends in Health Informatics, Medical Devices, and Large Language Models (International Conference on Large Language Models, LLM 2025)
+T3  - Communications in Computer and Information Science
+PY  - 2027
+SP  - 359
+EP  - 373
+PB  - Springer
+DO  - 10.1007/978-3-032-28463-1_30
+UR  - https://doi.org/10.1007/978-3-032-28463-1_30
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Marinacci, Matteo
+AU  - Bianchini, Edoardo
+AU  - Boyault, C.
+AU  - Folco, Eric G.
+AU  - Proponnet-Guerault, Mathilde
+AU  - Vuillerme, Nicolas
+TI  - A Multi-Specialty AI Hospital in Your Pocket: Agentic Small Language Models for Edge-Based Clinical Decision Support
+T2  - ICSOC 2025 Workshops and Satellite Events (SOCAISA 2025)
+PY  - 2027
+PB  - Springer
+DO  - 10.1007/978-981-92-1766-3_28
+UR  - https://doi.org/10.1007/978-981-92-1766-3_28
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Marinacci, Matteo
+AU  - Monti, Flavia
+AU  - Rossi, Jacopo
+AU  - Mecella, Massimo
+TI  - AURA: A Multimodal Framework for Knowledge-Grounded Industrial Quality Inspection
+T2  - ACS/IEEE International Conference on Computer Systems and Applications (AICCSA 2026)
+PY  - 2026
+N1  - Accepted, to appear.
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Bianchini, Edoardo
+AU  - Marano, Massimo
+AU  - Mecella, Massimo
+AU  - Vuillerme, Nicolas
+TI  - AURORA: Human-Centric Conversational AI for Parkinson's Disease Assessment
+T2  - 2026 IEEE International Conference on Metrology for eXtended Reality, Artificial Intelligence and Neural Engineering (MetroXRAINE)
+PY  - 2026
+SP  - 618
+EP  - 623
+PB  - IEEE
+DO  - 10.1109/metroxraine70721.2026.11808091
+UR  - https://doi.org/10.1109/metroxraine70721.2026.11808091
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Bianchini, Edoardo
+AU  - Wyon-Boyault, Cyril
+AU  - Folco, Eric
+AU  - Proponnet-Guerault, Mathilde
+AU  - Vuillerme, Nicolas
+AU  - Mecella, Massimo
+TI  - Quantized Medical LLMs for Edge Deployment: A Privacy-Preserving RAG System
+T2  - 2026 IEEE Conference on Artificial Intelligence (CAI)
+PY  - 2026
+SP  - 622
+EP  - 628
+PB  - IEEE
+DO  - 10.1109/CAI68641.2026.11536204
+UR  - https://doi.org/10.1109/CAI68641.2026.11536204
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Marinacci, Matteo
+AU  - Rossi, Jacopo
+AU  - Mecella, Massimo
+TI  - SETTE: A Human-Centric Framework for Operator Safety Monitoring in Industry 5.0
+T2  - Procedia Computer Science, vol. 277 (ISM 2025)
+PY  - 2026
+SP  - 3800
+EP  - 3809
+PB  - Elsevier
+DO  - 10.1016/j.procs.2026.02.415
+UR  - https://doi.org/10.1016/j.procs.2026.02.415
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Colabianchi, Silvia
+AU  - Costantino, Francesco
+AU  - Mecella, Massimo
+AU  - Rossi, Jacopo
+AU  - Sabetta, Nicolò
+TI  - Enhancing Industry 5.0 Assistance in Assembling Tasks with Large Language Models and Retrieval-Augmented Generation: The DIA Framework
+T2  - Procedia Computer Science, vol. 277 (ISM 2025)
+PY  - 2026
+SP  - 1684
+EP  - 1693
+PB  - Elsevier
+DO  - 10.1016/j.procs.2026.02.206
+UR  - https://doi.org/10.1016/j.procs.2026.02.206
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Console, Marco
+AU  - Mecella, Massimo
+AU  - Papi, Laura
+TI  - Enhancing Retrieval-Augmented Generators with Symbolic Query Definitions
+T2  - Joint Workshop on Statistics and Knowledge Integration for Logic, Learning, Ethical Decisions, and LLMs (SKILLED-LLMs 2026), co-located with FLoC/KR 2026
+T3  - CEUR Workshop Proceedings
+PY  - 2026
+VL  - 4229
+SP  - 187
+EP  - 200
+PB  - CEUR-WS.org
+UR  - https://ceur-ws.org/Vol-4229/short7.pdf
+ER  - 
+
+TY  - CPAPER
+AU  - Grati, R.
+AU  - Boukadi, K.
+AU  - Bouaziz, B.
+AU  - Eissa, A. H. B.
+AU  - Mirembe, A.
+AU  - Declich, A.
+AU  - Feudo, F.
+AU  - do Rego, J.
+AU  - Mezghani, M.
+AU  - Tazi, S.
+AU  - Boyault, C.
+AU  - Zanasi, A.
+AU  - Rippa, A.
+AU  - Marasso, L.
+AU  - Romagnoli, R.
+AU  - Morgan, E.
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - De Luzi, Francesca
+AU  - Monti, Flavia
+AU  - Mecella, Massimo
+TI  - GAINAfrica: Generative Artificial INtelligence for Africa
+T2  - RCIS 2026 Companion Proceedings, Research Projects and Workshops track
+T3  - CEUR Workshop Proceedings
+PY  - 2026
+VL  - 4214
+PB  - CEUR-WS.org
+UR  - https://ceur-ws.org/Vol-4214/
+ER  - 
+
+TY  - UNPB
+AU  - Bianchini, Filippo
+AU  - Bianchini, Edoardo
+AU  - Marano, Massimo
+AU  - Mecella, Massimo
+AU  - Vuillerme, Nicolas
+TI  - Benchmarking Language Models for Postgraduate Medical Education on the Italian National Specialty Examination
+T2  - Research Square
+PY  - 2026
+DO  - 10.21203/rs.3.rs-9722612/v1
+UR  - https://doi.org/10.21203/rs.3.rs-9722612/v1
+N1  - Preprint, Research Square.
+ER  - 
+
+TY  - ABST
+AU  - Filippini, Tommaso
+AU  - Pitidis, Alessio
+AU  - Macrì, Mattia
+AU  - Daniele, Alessandra
+AU  - Giustini, Marco
+AU  - Carannante, Anna
+AU  - Fazio, Cecilia
+AU  - De Luzi, Francesca
+AU  - Bianchini, Filippo
+AU  - Desideri, Emanuele
+AU  - Mulè, Samuele
+AU  - Gigliozzi, Matteo
+AU  - Landi, Raffaele
+AU  - Marras, Marco
+AU  - Rosano, Aldo
+AU  - Mecella, Massimo
+AU  - Vinceti, Marco
+TI  - LP-99: The Integrated Database for Environment And Health: the IDEAH platform and its potential applications
+T2  - Environmental Epidemiology
+PY  - 2026
+VL  - 10
+IS  - 2S
+DO  - 10.1097/01.ee9.0001299452.81773.a1
+UR  - https://doi.org/10.1097/01.ee9.0001299452.81773.a1
+ER  - 
+
+TY  - JOUR
+AU  - Bianchini, Filippo
+AU  - Braccini, Alessio Maria
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+TI  - Exploring AI Chatbot Adoption for Knowledge Workers: A Unified Theory of Acceptance and Use of Technology Extension
+T2  - Cureus Journal of Computer Science
+PY  - 2025
+VL  - 2
+SP  - es44389-025-07459-9
+DO  - 10.7759/s44389-025-07459-9
+UR  - https://doi.org/10.7759/s44389-025-07459-9
+ER  - 
+
+TY  - CPAPER
+AU  - Sepielli, Andrea
+AU  - Calamo, Marco
+AU  - Bianchini, Filippo
+AU  - De Luzi, Francesca
+AU  - Marinacci, Matteo
+AU  - Monti, Flavia
+AU  - Rossi, Jacopo
+AU  - Mecella, Massimo
+AU  - Tamla, Philippe
+AU  - Krause, Thomas
+AU  - Hemmje, Matthias
+TI  - LLM-Driven Cloud-Based Infrastructure Design
+T2  - 2025 IEEE International Conference on Bioinformatics and Biomedicine (BIBM)
+PY  - 2025
+SP  - 7224
+EP  - 7228
+PB  - IEEE
+DO  - 10.1109/bibm66473.2025.11356715
+UR  - https://doi.org/10.1109/bibm66473.2025.11356715
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Braccini, Alessio Maria
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+AU  - Ruggiero, Rosa Anna
+TI  - Factors Driving Chatbot Adoption in the Legal Domain: A Fuzzy-Set Qualitative Comparative Analysis in the Italian Domain
+T2  - Proceedings of the 33rd European Conference on Information Systems (ECIS 2025)
+PY  - 2025
+UR  - https://aisel.aisnet.org/ecis2025/ai_org/ai_org/10/
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - Marinacci, Matteo
+AU  - Rossi, Jacopo
+AU  - Mecella, Massimo
+TI  - Automating Industrial Quality Control: A Multimodal LLM and RAG Framework for Anomaly Detection
+T2  - Artificial Intelligence Applications and Innovations (AIAI 2025)
+T3  - IFIP Advances in Information and Communication Technology
+PY  - 2025
+VL  - 758
+SP  - 253
+EP  - 266
+PB  - Springer
+DO  - 10.1007/978-3-031-96235-6_19
+UR  - https://doi.org/10.1007/978-3-031-96235-6_19
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - van den Heuvel, Willem-Jan
+AU  - Marinacci, Matteo
+AU  - Mecella, Massimo
+AU  - Rossi, Jacopo
+AU  - Tamburri, Damian A.
+TI  - Talk Smart, Stay Safe: Intelligent Conversational Agents for Urban Security
+T2  - Service-Oriented Computing (SummerSOC 2025)
+PY  - 2025
+SP  - 37
+EP  - 56
+PB  - Springer
+DO  - 10.1007/978-3-032-07313-6_3
+UR  - https://doi.org/10.1007/978-3-032-07313-6_3
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Edoardo
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+TI  - MARTIALIS: An Open Framework for Knowledge Graphs-Based Retrieval-Augmented Generation
+T2  - Proceedings of the 33rd Symposium on Advanced Database Systems (SEBD 2025)
+T3  - CEUR Workshop Proceedings
+PY  - 2025
+VL  - 4182
+SP  - 105
+EP  - 114
+PB  - CEUR-WS.org
+UR  - https://ceur-ws.org/Vol-4182/paper60.pdf
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Marinacci, Matteo
+AU  - Mathew, Jerin George
+AU  - Monti, Flavia
+AU  - Rossi, Jacopo
+AU  - Leotta, Francesco
+AU  - Mecella, Massimo
+TI  - SAMBA: A Reference Framework for Human-in-the-Loop in Adaptive Smart Manufacturing
+T2  - Procedia Computer Science, vol. 253 (ISM 2024)
+PY  - 2025
+SP  - 2257
+EP  - 2267
+PB  - Elsevier
+DO  - 10.1016/j.procs.2025.01.286
+UR  - https://doi.org/10.1016/j.procs.2025.01.286
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Braccini, Alessio Maria
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+AU  - Ruggiero, Rosa Anna
+TI  - Exploring Chatbot Adoption in the Italian Legal Domain: A Fuzzy-Set Qualitative Comparative Analysis
+T2  - Technology-Driven Transformation: The Future of Work and Organizations (ItAIS 2024)
+ED  - Tursunbayeva, Aizhan
+ED  - Virili, Francesco
+ED  - Braccini, Alessio Maria
+PY  - 2025
+SP  - 239
+EP  - 254
+PB  - Springer
+DO  - 10.1007/978-3-032-01396-5_14
+UR  - https://doi.org/10.1007/978-3-032-01396-5_14
+ER  - 
+
+TY  - CHAP
+AU  - Bianchini, Filippo
+TI  - Retrieval-Augmented Generation
+T2  - Engineering Information Systems with Large Language Models
+ED  - De Luzi, Francesca
+ED  - Monti, Flavia
+ED  - Mecella, Massimo
+PY  - 2025
+SP  - 139
+EP  - 172
+PB  - Springer
+DO  - 10.1007/978-3-031-92285-5_7
+UR  - https://doi.org/10.1007/978-3-031-92285-5_7
+ER  - 
+
+TY  - CHAP
+AU  - Bianchini, Filippo
+AU  - Marinacci, Matteo
+TI  - Exploring Large Language Models in Information Systems: A Survey
+T2  - Engineering Information Systems with Large Language Models
+ED  - De Luzi, Francesca
+ED  - Monti, Flavia
+ED  - Mecella, Massimo
+PY  - 2025
+SP  - 77
+EP  - 109
+PB  - Springer
+DO  - 10.1007/978-3-031-92285-5_5
+UR  - https://doi.org/10.1007/978-3-031-92285-5_5
+ER  - 
+
+TY  - ABST
+AU  - Filippini, Tommaso
+AU  - Mecella, Massimo
+AU  - Pitidis, Alessio
+AU  - Giustini, Marco
+AU  - De Luzi, Francesca
+AU  - Bianchini, Filippo
+AU  - Macrì, Mattia
+AU  - Marras, Marco
+AU  - Landi, Raffaele
+AU  - Vinceti, Marco
+TI  - IDEAH: Integrated Database for Environment and Health
+T2  - European Journal of Public Health
+PY  - 2025
+VL  - 35
+IS  - Supplement 4
+SP  - ckaf161.1349
+DO  - 10.1093/eurpub/ckaf161.1349
+UR  - https://doi.org/10.1093/eurpub/ckaf161.1349
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+TI  - A Service-Based Pipeline for Complex Linguistic Tasks Adopting LLMs and Knowledge Graphs
+T2  - Service-Oriented Computing (SummerSOC 2024)
+T3  - Communications in Computer and Information Science
+PY  - 2024
+VL  - 2221
+SP  - 145
+EP  - 161
+PB  - Springer
+DO  - 10.1007/978-3-031-72578-4_8
+UR  - https://doi.org/10.1007/978-3-031-72578-4_8
+ER  - 
+
+TY  - CPAPER
+AU  - Bianchini, Filippo
+AU  - Calamo, Marco
+AU  - De Luzi, Francesca
+AU  - Macrì, Mattia
+AU  - Mecella, Massimo
+TI  - Enhancing Complex Linguistic Tasks Resolution Through Fine-Tuning LLMs, RAG and Knowledge Graphs (Short Paper)
+T2  - Advanced Information Systems Engineering Workshops (CAiSE 2024, KG4SDSE)
+T3  - Lecture Notes in Business Information Processing
+PY  - 2024
+VL  - 521
+SP  - 147
+EP  - 155
+PB  - Springer
+DO  - 10.1007/978-3-031-61003-5_13
+UR  - https://doi.org/10.1007/978-3-031-61003-5_13
+ER  - 
