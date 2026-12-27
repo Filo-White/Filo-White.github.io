@@ -232,3 +232,43 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
   .hero .portrait{width:132px;height:176px}
   .hero h1.name{font-size:2.2rem}
 }
+
+/* Inner pages share the home layout: full column width, same text size */
+.page-body{font-size:1.06rem}
+.page-body p,.page-body li{max-width:none}
+/* Research & Projects */
+.rlines{display:grid;grid-template-columns:1fr 1fr;gap:26px 48px;margin-top:6px}
+.rline,.thesis{display:flex;gap:16px;align-items:flex-start}
+.rline h3,.thesis h3{font-size:1.02rem;font-weight:500;margin:2px 0 4px}
+.rline p,.thesis p{margin:0;font-size:.97rem;line-height:1.65}
+.rline-ic{flex-shrink:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tint);color:var(--link)}
+.rline-ic .ic{width:18px;height:18px}
+.thesis{margin:34px 0 0;padding-top:26px;border-top:1px solid var(--line)}
+.project{padding:26px 0 28px;border-top:1px solid var(--line)}
+h2 + .project{border-top:0;padding-top:4px}
+.project h3{font-size:1.25rem;font-weight:500;margin:0}
+.project .fullname{color:var(--muted);margin:2px 0 12px;font-size:.95rem}
+.facts{display:grid;grid-template-columns:150px 1fr;gap:6px 18px;margin:16px 0 0;font-size:.95rem}
+.facts dt{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.facts dt .ic{width:14px;height:14px;color:var(--link);flex-shrink:0}
+.facts dd{margin:0}
+.project .sub{margin:18px 0 6px;font-size:.95rem;color:var(--muted)}
+.compact{margin:0;padding-left:1.15em;font-size:.97rem}
+.compact li{margin:0 0 6px}
+.compact .cv{color:var(--muted);font-size:.9rem;margin-left:4px}
+@media (max-width:720px){
+  .page-body{font-size:1rem}
+  .rlines{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr;gap:0}
+  .facts dd{margin:0 0 8px 23px}
+}
+
+.project-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.plogo{flex-shrink:0;line-height:0}
+.plogo{width:120px;height:64px;display:flex;justify-content:flex-end;align-items:center}
+.plogo img{max-height:64px;max-width:120px;width:auto;height:auto;object-fit:contain}
+.plogo .logo-dark{display:none}
+:root[data-theme="dark"] .plogo .logo-light{display:none}
+:root[data-theme="dark"] .plogo .logo-dark{display:inline}
+.todo{background:#fff3c4;color:#5c4a00;padding:0 4px;border-radius:2px}
+@media (max-width:720px){ .plogo{width:90px;height:50px} .plogo img{max-height:50px;max-width:90px} }
