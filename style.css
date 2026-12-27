@@ -416,3 +416,7 @@ mark.hl{background:var(--tint);color:inherit;border-radius:2px;box-shadow:0 0 0 
 /* contact blocks at the end of the home stay centred */
 .home-body .contact-grid p,.home-body .contact-grid li{text-align:center;-webkit-hyphens:manual;hyphens:manual}
 :root[data-theme="dark"] .foot-theme .i-sun{display:inline}
+
+/* Teaching page */
+.tnote{margin:18px 0 0;font-size:.97rem;color:var(--muted)}
+.plain .rline p{text-align:left}
